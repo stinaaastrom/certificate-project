@@ -1,93 +1,74 @@
-# TDDE35_Projekt
+Certification Transparency Logs
+—-------------------------------------------------------------
+Download Log (1 entry):
 
+curl -o certificate_entry.pem "https://ct.googleapis.com/logs/argon2023/ct/v1/get-entries?start=1&end=1"
 
+This Creates the certificate_entry.pem file which is the log that contains entries
+NOTE: end=1 makes it so that we only "get" a single entry! more will be needed to perform statistics...
+—-------------------------------------------------------------
+Install openSSL (MAC):
 
-## Getting started
+brew install openssl
+—-------------------------------------------------------------
+Install jq (MAC)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+brew install jq
+—-------------------------------------------------------------
+To extract base64 data:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+cat certificate_entry.pem | jq -r '.entries[0].leaf_input' > encoded_certificate.b64
 
-## Add your files
+creates the file encoded_certificate.b64 which is the part of the certificate that contains the data we want to decode
+—-------------------------------------------------------------
+Decode the base64 content:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+base64 --decode < encoded_certificate.b64 > certificate.der
 
-```
-cd existing_repo
-git remote add origin https://gitlab.liu.se/jenvi638/tdde35_projekt.git
-git branch -M main
-git push -uf origin main
-```
+creates the certificate.der file which is sill encoded with the der format, so it's now not base64 anymore
+—-------------------------------------------------------------
+Decode the certificate to generate parsed output (DER format) with openSSL:
 
-## Integrate with your tools
+openssl asn1parse -in certificate.der -inform der -offset 4 > asn1output.txt
 
-- [ ] [Set up project integrations](https://gitlab.liu.se/jenvi638/tdde35_projekt/-/settings/integrations)
+We have an offset of 4 to skip some headers that might cause trouble sometimes
+This includes the part that tells is "this is the start of a new entry"
 
-## Collaborate with your team
+creates the asn1output.txt file that contains all the information (data) that we are able to retrieve when decoding with openSSL
+—-------------------------------------------------------------
+I created a simple python script to retrieve the information that we are interested in and dump it into a json file (certificate_data.json) At this time the only thing i break out is the property: 'X509v3 Subject Alternative Name' Wich is the URL
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+run the script to retrieve the information:
+python3 parse_asnl_to_json.py
 
-## Test and Deploy
+This creates the certificate_data.json file
+—-------------------------------------------------------------
 
-Use the built-in continuous integration in GitLab.
+Getting the fields we want! :D
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+THE URL Read below!
 
-***
+The “Subject Alternative Name” (SAN field) which we get in the asn1outout.txt typically includes additional identifiers such as domain names and IP addresses.
 
-# Editing this README
+in our case we have an URL:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+X509v3 Subject Alternative Name
+OCTET STRING [HEX DUMP]: 301A8218666C6F776572732D746F2D7468652D776F726C642E636F6D
 
-## Suggestions for a good README
+This is a HEX dump that we can convert into readable characters
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+I made an update to the python script so that now we break out the URL as Hex format from the asn1outout.txt file with
 
-## Name
-Choose a self-explaining name for your project.
+“key” = “SAN”
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+NOTE: this is changing the certificate_data.json file
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+I created i new python file: hex_converter.py with looks at the certificate_data.json and translates it so the ASCII format
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+When creating we save the file as url_data.json
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+to run the script:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+python3 hex_converter.py
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+—-------------------------------------------------------------

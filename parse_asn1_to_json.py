@@ -2,7 +2,7 @@ import re
 import json
 from datetime import datetime
 
-data = [] # a list containing dictionarys for each entry
+data = {} # a dictionary containing dictionarys for each entry
 
 
 # Function to extract relevant data after a certain key
@@ -57,13 +57,15 @@ def extract_time(line):
 # Read all lines from the file into a list
 with open('asn1output.txt', 'r') as file:
     lines = []
+    index = 0 # counter that keeps track of which entry
     for line in file.readlines():
         if "0:d=0" in line: # new certificate starts with this since it is a der-format converted to asn1
             if lines != []:
-                data.append(create_dictionary(lines))
+                data["entry" + str(index)] = create_dictionary(lines) # ad the last entry
             lines = [] # list containing list for each new certificate
+            index += 1
         lines.append(line.strip())
-    data.append(create_dictionary(lines)) # ad the last entry
+    data["entry" + str(index)] = create_dictionary(lines) # ad the last entry
 
             
 # Save the data to a JSON file

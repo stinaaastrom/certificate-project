@@ -28,10 +28,15 @@ for i, line in enumerate(lines):
 for i, line in enumerate(lines):
     if 'X509v3 Subject Alternative Name' in line:
         data['SAN'] = extract_field(lines, i)
-        break # Stop the search (will work for a single entry)
+    elif "countryName" in line:
+        data['country'] = extract_field(lines, i)
+    elif "localityName" in line:
+        data['city'] = extract_field(lines, i)
 
 
 # Save the data to a JSON file
 with open('certificate_data.json', 'w') as json_file:
     json.dump(data, json_file, indent=4)
+
+
 

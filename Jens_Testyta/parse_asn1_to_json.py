@@ -8,6 +8,11 @@ def extract_field(lines, start_index):
             return lines[i].split(':')[-1].strip()
     return None
 
+# Function to extract the time
+def extract_time(line):
+    split_line = line.split("UTCTIME")
+    return split_line[1].split(':')[1]
+
 # Read all lines from the file into a list
 with open('asn1output.txt', 'r') as file:
     lines = [line.strip() for line in file.readlines()]
@@ -28,7 +33,12 @@ for i, line in enumerate(lines):
 for i, line in enumerate(lines):
     if 'X509v3 Subject Alternative Name' in line:
         data['SAN'] = extract_field(lines, i)
-        break # Stop the search (will work for a single entry)
+    elif "countryName" in line:
+        data['country'] = extract_field(lines, i)
+    elif "localityName" in line:
+        data['city'] = extract_field(lines, i)
+    elif "UTCTIME" in line:
+        data["time"] = extract_time(line)
 
 
 # Save the data to a JSON file

@@ -26,9 +26,13 @@ data = {}
 for i, line in enumerate(lines):
     if "SAN" in line:
         data['URL'] = extract_url(lines, i)
-        break  # Stop the search (will work for a single entry)
+        #break  # Stop the search (will work for a single entry)
+    elif "countryName" in line:
+        data['country'] = extract_url(lines, i)
+    elif "localityName" in line:
+        data['city'] = extract_url(lines, i)
+    
 
 # Save the data to a JSON file
 with open('url_data.json', 'w') as json_file:
     json.dump(data, json_file, indent=4)
-

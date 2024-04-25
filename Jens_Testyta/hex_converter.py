@@ -24,9 +24,19 @@ with open('certificate_data.json', 'r') as file:
 data = {}
 
 for i, line in enumerate(lines):
+    print(line)
     if "SAN" in line:
         data['URL'] = extract_url(lines, i)
-        break  # Stop the search (will work for a single entry)
+        #break  # Stop the search (will work for a single entry)
+    if 'country' in line:
+        country = line.split('"country":')
+        country = country[1].split('\"')
+        data['country'] = country[1]
+    if 'city' in line:
+        city = line.split('"city":')
+        city = city[1].split('\"')
+        data['city'] = city[1]
+    
 
 # Save the data to a JSON file
 with open('url_data.json', 'w') as json_file:

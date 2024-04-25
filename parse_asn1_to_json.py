@@ -59,7 +59,7 @@ with open('asn1output.txt', 'r') as file:
     lines = []
     index = 0 # counter that keeps track of which entry
     for line in file.readlines():
-        if "0:d=0" in line: # new certificate starts with this since it is a der-format converted to asn1
+        if "NEW-CERTIFICATE" in line: # new certificate starts with this since it is a der-format converted to asn1
             if lines != []:
                 data["entry" + str(index)] = create_dictionary(lines) # ad the last entry
             lines = [] # list containing list for each new certificate

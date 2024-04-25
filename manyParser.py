@@ -14,7 +14,7 @@ for encoded_cert in encoded_certificates:
     # Write the decoded certificate to a DER file
     with open('certificate.der', 'wb') as f_out:
         f_out.write(decoded_cert)
-        f_out.write(b"Hello")
+        
         
     # Decode the certificate to generate parsed output (DER format) with OpenSSL
     openssl_process = subprocess.Popen(
@@ -26,4 +26,5 @@ for encoded_cert in encoded_certificates:
 
     # Write the parsed output to a text file
     with open('asn1output.txt', 'a') as f_out:
+        f_out.write("NEW-CERTIFICATE")
         f_out.write(output.decode())

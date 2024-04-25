@@ -1,5 +1,6 @@
 import re
 import json
+from datetime import datetime
 
 data = [] # a list containing dictionarys for each entry
 
@@ -10,6 +11,12 @@ def extract_field(lines, start_index):
         if 'prim:' in lines[i]:
             return lines[i].split(':')[-1].strip()
     return None
+
+def parse_time(line):
+    #time = line.split('"time":')
+    #time = time[1].split('\"')
+    parsed_time = datetime.strptime(line, "%y%m%d%H%M%SZ")
+    return str(parsed_time)
 
 def extract_url(hex_string):
     # Extract the hexadecimal string from the JSON object
@@ -38,7 +45,8 @@ def create_dictionary(lines)->dict:
         elif "localityName" in line: #get city
             certificate_data['city'] = extract_field(lines, i)
         elif "UTCTIME" in line: #get time
-            certificate_data["time"] = extract_time(line)
+            time = extract_time(line)
+            certificate_data["time"] = parse_time(time)
     return certificate_data
 
 # Function to extract the time

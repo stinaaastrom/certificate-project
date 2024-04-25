@@ -1,8 +1,8 @@
 Certification Transparency Logs
 —-------------------------------------------------------------
-Download Log (1 entry):
+Download Log (100 entries):
 
-curl -o certificate_entry.pem "https://ct.googleapis.com/logs/argon2023/ct/v1/get-entries?start=1&end=1"
+curl -o certificate_entry.pem "https://ct.googleapis.com/logs/argon2023/ct/v1/get-entries?start=1&end=100"
 
 This Creates the certificate_entry.pem file which is the log that contains entries
 NOTE: end=1 makes it so that we only "get" a single entry! more will be needed to perform statistics...
@@ -17,24 +17,20 @@ brew install jq
 —-------------------------------------------------------------
 To extract base64 data:
 
-cat certificate_entry.pem | jq -r '.entries[0].leaf_input' > encoded_certificate.b64
+cat certificate_entry.pem | jq -r '.entries[].leaf_input' > encoded_certificate.b64
 
 creates the file encoded_certificate.b64 which is the part of the certificate that contains the data we want to decode
 —-------------------------------------------------------------
 Decode the base64 content:
-
-base64 --decode < encoded_certificate.b64 > certificate.der
-
 creates the certificate.der file which is sill encoded with the der format, so it's now not base64 anymore
-—-------------------------------------------------------------
 Decode the certificate to generate parsed output (DER format) with openSSL:
-
-openssl asn1parse -in certificate.der -inform der -offset 4 > asn1output.txt
-
 We have an offset of 4 to skip some headers that might cause trouble sometimes
 This includes the part that tells is "this is the start of a new entry"
-
 creates the asn1output.txt file that contains all the information (data) that we are able to retrieve when decoding with openSSL
+
+python3 manyParser.py
+
+Does all of the above
 —-------------------------------------------------------------
 I created a simple python script to retrieve the information that we are interested in and dump it into a json file (certificate_data.json) At this time the only thing i break out is the property: 'X509v3 Subject Alternative Name' Wich is the URL
 

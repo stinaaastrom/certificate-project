@@ -51,3 +51,4 @@ for i, line in enumerate(lines):
 with open('url_data.json', 'w') as json_file:
     json.dump(data, json_file, indent=4)
 
+

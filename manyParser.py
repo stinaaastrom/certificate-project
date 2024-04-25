@@ -6,7 +6,6 @@ with open('encoded_certificate.b64', 'r') as f:
     encoded_certificates = f.readlines()
     print(len(encoded_certificates))
 
-
 # Process each base64 encoded certificate
 for encoded_cert in encoded_certificates:
     # Decode the base64 content

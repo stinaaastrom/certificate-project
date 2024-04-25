@@ -10,6 +10,8 @@ def compare_domain_names(entries):
             for domain_name in file:
                 split_list = domain_name.split("\n")
                 domain_name = split_list[0]
+                if ("URL" not in entry):
+                    continue
                 distance = Levenshtein.distance(entry["URL"].lower(), domain_name.lower()) #compares the domain-name of the entry with the domain-name in our list
                 if (distance > 0 and distance < 3):
                     suspicious.append(entry)
@@ -24,6 +26,8 @@ def compare_health_related(entries):
             for health_word in file:
                 split_list = health_word.split("\n")
                 health_word = split_list[0]
+                if ("URL" not in entry):
+                    continue
                 if (health_word.lower() in entry["URL"].lower()):
                     health_words.append(entry)
 
@@ -54,7 +58,7 @@ def open_file(n): #adds n entries
 
 def main():
     #make a long list containing all the entries
-    entries = open_file(52)
+    entries = open_file(314)
     suspicious = compare_domain_names(entries) #returns list of suspicious entries
     health_words = compare_health_related(entries)
     economic_words = compare_economy_related(entries)

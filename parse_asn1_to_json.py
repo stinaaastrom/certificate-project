@@ -45,7 +45,10 @@ def create_dictionary(lines)->dict:
         elif "localityName" in line: #get city
             certificate_data['city'] = extract_field(lines, i)
         elif "UTCTIME" in line: #get time
-            certificate_data["time"] = extract_time(line)
+            try:
+                certificate_data["time"] = extract_time(line)
+            except:
+                certificate_data["time"] = "None"
     return certificate_data
 
 # Function to extract the time

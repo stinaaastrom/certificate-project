@@ -2,7 +2,7 @@ Certification Transparency Logs
 —-------------------------------------------------------------
 Download Log (100 entries):
 
-curl -o certificate_entry.pem "https://ct.googleapis.com/logs/argon2023/ct/v1/get-entries?start=1&end=100"
+curl -o certificate_entry.pem "https://ct.googleapis.com/logs/argon2023/ct/v1/get-entries?start=30000000&end=30200000"
 
 This Creates the certificate_entry.pem file which is the log that contains entries
 NOTE: end=1 makes it so that we only "get" a single entry! more will be needed to perform statistics...

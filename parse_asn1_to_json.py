@@ -39,20 +39,23 @@ def create_dictionary(lines)->dict:
     for i, line in enumerate(lines):
         if 'X509v3 Subject Alternative Name' in line: # Loop through each line to find the "Subject Alternative Name (SAN)"
             encoded_url = extract_field(lines, i)
-            certificate_data['SAN'] = extract_url(encoded_url)
+            certificate_data['URL'] = extract_url(encoded_url)
         elif "countryName" in line: #get country
             certificate_data['country'] = extract_field(lines, i)
         elif "localityName" in line: #get city
             certificate_data['city'] = extract_field(lines, i)
         elif "UTCTIME" in line: #get time
-            time = extract_time(line)
-            certificate_data["time"] = parse_time(time)
+            certificate_data["time"] = extract_time(line)
     return certificate_data
 
 # Function to extract the time
 def extract_time(line):
     split_line = line.split("UTCTIME")
-    return split_line[1].split(':')[1]
+    split_line = split_line[1].split(':')
+    if len(split_line) <= 1:
+        print(split_line)
+        return split_line[0]
+    return parse_time(split_line[1])
 
 # Read all lines from the file into a list
 with open('asn1output.txt', 'r') as file:

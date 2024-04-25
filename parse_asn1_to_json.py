@@ -39,7 +39,7 @@ def create_dictionary(lines)->dict:
     for i, line in enumerate(lines):
         if 'X509v3 Subject Alternative Name' in line: # Loop through each line to find the "Subject Alternative Name (SAN)"
             encoded_url = extract_field(lines, i)
-            certificate_data['SAN'] = extract_url(encoded_url)
+            certificate_data['URL'] = extract_url(encoded_url)
         elif "countryName" in line: #get country
             certificate_data['country'] = extract_field(lines, i)
         elif "localityName" in line: #get city

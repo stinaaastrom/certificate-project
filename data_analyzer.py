@@ -43,7 +43,7 @@ def compare_economy_related(entries):
 def open_file(n): #adds n entries
     # Read all lines from the file into a list
     entries = []
-    with open('url_data.json', 'r') as file:
+    with open('certificate_data.json', 'r') as file:
         json_data = json.load(file)
         for entry_number in range(1,n):
             key = "entry" + str(entry_number)
@@ -54,7 +54,7 @@ def open_file(n): #adds n entries
 
 def main():
     #make a long list containing all the entries
-    entries = open_file(2)
+    entries = open_file(52)
     suspicious = compare_domain_names(entries) #returns list of suspicious entries
     health_words = compare_health_related(entries)
     economic_words = compare_economy_related(entries)

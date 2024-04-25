@@ -35,7 +35,7 @@ Does all of the above
 I created a simple python script to retrieve the information that we are interested in and dump it into a json file (certificate_data.json) At this time the only thing i break out is the property: 'X509v3 Subject Alternative Name' Wich is the URL
 
 run the script to retrieve the information:
-python3 parse_asnl_to_json.py
+python3 manyParser.py
 
 This creates the certificate_data.json file
 —-------------------------------------------------------------

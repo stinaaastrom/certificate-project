@@ -45,14 +45,17 @@ def create_dictionary(lines)->dict:
         elif "localityName" in line: #get city
             certificate_data['city'] = extract_field(lines, i)
         elif "UTCTIME" in line: #get time
-            time = extract_time(line)
-            certificate_data["time"] = parse_time(time)
+            certificate_data["time"] = extract_time(line)
     return certificate_data
 
 # Function to extract the time
 def extract_time(line):
     split_line = line.split("UTCTIME")
-    return split_line[1].split(':')[1]
+    split_line = split_line[1].split(':')
+    if len(split_line) <= 1:
+        print(split_line)
+        return split_line[0]
+    return parse_time(split_line[1])
 
 # Read all lines from the file into a list
 with open('asn1output.txt', 'r') as file:

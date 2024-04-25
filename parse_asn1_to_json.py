@@ -1,6 +1,9 @@
 import re
 import json
 
+data = [] # a list containing dictionarys for each entry
+
+
 # Function to extract relevant data after a certain key
 def extract_field(lines, start_index):
     for i in range(start_index + 1, len(lines)):
@@ -8,35 +11,54 @@ def extract_field(lines, start_index):
             return lines[i].split(':')[-1].strip()
     return None
 
+def extract_url(hex_string):
+    # Extract the hexadecimal string from the JSON object
+    #hex_string = lines[start_index].split(':')[1].strip().strip('"')
+
+    # Decode the URL hexadecimal string to ASCII
+    url_bytes = bytes.fromhex(hex_string)
+    try:
+        url = url_bytes.decode('utf-8')
+    except UnicodeDecodeError:
+        url = url_bytes.decode('latin-1')  # Try a different encoding
+    
+    # Extract a part of the URL (starting from the 4th character)
+    url_part = url[4:]
+
+    return url_part
+
+def create_dictionary(lines)->dict:
+    certificate_data = {} # relevant data for each entry
+    for i, line in enumerate(lines):
+        if 'X509v3 Subject Alternative Name' in line: # Loop through each line to find the "Subject Alternative Name (SAN)"
+            encoded_url = extract_field(lines, i)
+            certificate_data['SAN'] = extract_url(encoded_url)
+        elif "countryName" in line: #get country
+            certificate_data['country'] = extract_field(lines, i)
+        elif "localityName" in line: #get city
+            certificate_data['city'] = extract_field(lines, i)
+        elif "UTCTIME" in line: #get time
+            certificate_data["time"] = extract_time(line)
+    return certificate_data
+
+# Function to extract the time
+def extract_time(line):
+    split_line = line.split("UTCTIME")
+    return split_line[1].split(':')[1]
+
 # Read all lines from the file into a list
 with open('asn1output.txt', 'r') as file:
-    lines = [line.strip() for line in file.readlines()]
+    lines = []
+    for line in file.readlines():
+        if "0:d=0" in line: # new certificate starts with this since it is a der-format converted to asn1
+            if lines != []:
+                data.append(create_dictionary(lines))
+            lines = [] # list containing list for each new certificate
+        lines.append(line.strip())
+    data.append(create_dictionary(lines)) # ad the last entry
 
-# Initialize a dictionary to store the extracted data
-data = {}
-
-
-'''
-# Loop through each line to find the "Organization Name"
-for i, line in enumerate(lines):
-    if 'organizationName' in line:
-        data['Organization Name'] = extract_field(lines, i)
-        break  # Stop searching once the organization name is found
-'''
-# Loop through each line to find the "Subject Alternative Name (SAN)"
-
-for i, line in enumerate(lines):
-    if 'X509v3 Subject Alternative Name' in line:
-        data['SAN'] = extract_field(lines, i)
-    elif "countryName" in line:
-        data['country'] = extract_field(lines, i)
-    elif "localityName" in line:
-        data['city'] = extract_field(lines, i)
-
-
+            
 # Save the data to a JSON file
 with open('certificate_data.json', 'w') as json_file:
     json.dump(data, json_file, indent=4)
-
-
 

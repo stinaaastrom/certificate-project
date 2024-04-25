@@ -1,4 +1,16 @@
 import json
+from datetime import datetime
+
+def parse_time(line):
+    time = line.split('"time":')
+    time = time[1].split('\"')
+    parsed_time = datetime.strptime(time[1], "%y%m%d%H%M%SZ")
+    return str(parsed_time)
+
+def extract_value(line, key):
+    split_list = line.split(key)
+    split_list = split_list[1].split('\"')
+    return split_list[1]
 
 def extract_url(lines, start_index):
     # Extract the hexadecimal string from the JSON object
@@ -26,13 +38,16 @@ data = {}
 for i, line in enumerate(lines):
     if "SAN" in line:
         data['URL'] = extract_url(lines, i)
-        #break  # Stop the search (will work for a single entry)
-    elif "countryName" in line:
-        data['country'] = extract_url(lines, i)
-    elif "localityName" in line:
-        data['city'] = extract_url(lines, i)
+    if 'country' in line:
+        data['country'] = extract_value(line, '"country":')
+    if 'city' in line:
+        data['city'] = extract_value(line, '"city":')
+    if 'time' in line:
+        data['time'] = parse_time(line)
+    
     
 
 # Save the data to a JSON file
 with open('url_data.json', 'w') as json_file:
     json.dump(data, json_file, indent=4)
+

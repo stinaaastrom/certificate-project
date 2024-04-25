@@ -1,0 +1,57 @@
+    0:d=0  hl=2 l= 106 prim: BOOLEAN           :BAD BOOLEAN:74:[4A0340FC0001E37689003073A0C649CC656DE946C03174D25C566FE3C3805B846F52369437980002DB308202D7A00302010202070587311CB5772D300D06092A864886F70D01010B0500307F310B3009060355040613024742310F300D06035504080C064C6F6E646F6E]
+  108:d=0  hl=2 l=  23 cons: SET               
+  110:d=1  hl=2 l=  21 cons: SEQUENCE          
+  112:d=2  hl=2 l=   3 prim: OBJECT            :organizationName
+  117:d=2  hl=2 l=  14 prim: UTF8STRING        :Google UK Ltd.
+  133:d=0  hl=2 l=  33 cons: SET               
+  135:d=1  hl=2 l=  31 cons: SEQUENCE          
+  137:d=2  hl=2 l=   3 prim: OBJECT            :organizationalUnitName
+  142:d=2  hl=2 l=  24 prim: UTF8STRING        :Certificate Transparency
+  168:d=0  hl=2 l=  35 cons: SET               
+  170:d=1  hl=2 l=  33 cons: SEQUENCE          
+  172:d=2  hl=2 l=   3 prim: OBJECT            :commonName
+  177:d=2  hl=2 l=  26 prim: UTF8STRING        :Merge Delay Intermediate 1
+  205:d=0  hl=2 l=  30 cons: SEQUENCE          
+  207:d=1  hl=2 l=  13 prim: UTCTIME           :190423114448Z
+  222:d=1  hl=2 l=  13 prim: UTCTIME           :230329103032Z
+  237:d=0  hl=2 l=  99 cons: SEQUENCE          
+  239:d=1  hl=2 l=  11 cons: SET               
+  241:d=2  hl=2 l=   9 cons: SEQUENCE          
+  243:d=3  hl=2 l=   3 prim: OBJECT            :countryName
+  248:d=3  hl=2 l=   2 prim: PRINTABLESTRING   :GB
+  252:d=1  hl=2 l=  15 cons: SET               
+  254:d=2  hl=2 l=  13 cons: SEQUENCE          
+  256:d=3  hl=2 l=   3 prim: OBJECT            :localityName
+  261:d=3  hl=2 l=   6 prim: UTF8STRING        :London
+  269:d=1  hl=2 l=  40 cons: SET               
+  271:d=2  hl=2 l=  38 cons: SEQUENCE          
+  273:d=3  hl=2 l=   3 prim: OBJECT            :organizationName
+  278:d=3  hl=2 l=  31 prim: UTF8STRING        :Google Certificate Transparency
+  311:d=1  hl=2 l=  25 cons: SET               
+  313:d=2  hl=2 l=  23 cons: SEQUENCE          
+  315:d=3  hl=2 l=   3 prim: OBJECT            :serialNumber
+  320:d=3  hl=2 l=  16 prim: PRINTABLESTRING   :1556019888355117
+  338:d=0  hl=4 l= 290 cons: SEQUENCE          
+  342:d=1  hl=2 l=  13 cons: SEQUENCE          
+  344:d=2  hl=2 l=   9 prim: OBJECT            :rsaEncryption
+  355:d=2  hl=2 l=   0 prim: NULL              
+  357:d=1  hl=4 l= 271 prim: BIT STRING        
+  632:d=0  hl=3 l= 139 cons: cont [ 3 ]        
+  635:d=1  hl=3 l= 136 cons: SEQUENCE          
+  638:d=2  hl=2 l=  19 cons: SEQUENCE          
+  640:d=3  hl=2 l=   3 prim: OBJECT            :X509v3 Extended Key Usage
+  645:d=3  hl=2 l=  12 prim: OCTET STRING      [HEX DUMP]:300A06082B06010505070301
+  659:d=2  hl=2 l=  35 cons: SEQUENCE          
+  661:d=3  hl=2 l=   3 prim: OBJECT            :X509v3 Subject Alternative Name
+  666:d=3  hl=2 l=  28 prim: OCTET STRING      [HEX DUMP]:301A8218666C6F776572732D746F2D7468652D776F726C642E636F6D
+  696:d=2  hl=2 l=  12 cons: SEQUENCE          
+  698:d=3  hl=2 l=   3 prim: OBJECT            :X509v3 Basic Constraints
+  703:d=3  hl=2 l=   1 prim: BOOLEAN           :255
+  706:d=3  hl=2 l=   2 prim: OCTET STRING      [HEX DUMP]:3000
+  710:d=2  hl=2 l=  31 cons: SEQUENCE          
+  712:d=3  hl=2 l=   3 prim: OBJECT            :X509v3 Authority Key Identifier
+  717:d=3  hl=2 l=  24 prim: OCTET STRING      [HEX DUMP]:30168014E93C04E1802FC284132D26709EF2FD1ACFAAFEC6
+  743:d=2  hl=2 l=  29 cons: SEQUENCE          
+  745:d=3  hl=2 l=   3 prim: OBJECT            :X509v3 Subject Key Identifier
+  750:d=3  hl=2 l=  22 prim: OCTET STRING      [HEX DUMP]:04149AEB4171BB23E7F937D9BC5A5EA30C0B992E7B69
+  774:d=0  hl=2 l=   0 prim: EOC               

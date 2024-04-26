@@ -1,6 +1,7 @@
 import json
 from datetime import datetime
 
+#comment to add git branch
 def parse_time(line):
     time = line.split('"time":')
     time = time[1].split('\"')

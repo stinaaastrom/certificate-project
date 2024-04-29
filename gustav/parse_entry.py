@@ -4,7 +4,7 @@ import base64
 import ctl_parser_structures
 
 from OpenSSL import crypto
-#axeman -v -u 'ct.googleapis.com/logs/us1/argon2024' -s 1000 -c 100 -o certificates.pem
+#axeman -v -u 'ct.googleapis.com/logs/us1/argon2024' -s 1000 -c 32 -o certificates
 #'ct.googleapis.com/logs/us1/argon2024'
 entry = json.loads("""
 {

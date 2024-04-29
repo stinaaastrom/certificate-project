@@ -40,11 +40,9 @@ openssl_process = subprocess.Popen(
     stdout=subprocess.PIPE,
     stderr=subprocess.PIPE
 )
+
 output, error = openssl_process.communicate()
 
 # Saving the parsed outout
 with open('asn1output.txt', 'w') as f_out:
     f_out.write(output.decode())
-
-
-

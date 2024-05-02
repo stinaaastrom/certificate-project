@@ -44,7 +44,7 @@ def create_dictionary(entries)->dict:
     for entry in entries:
         certificate_data = {} # relevant data for each entry
         certificate_data["URL"] = entry["domains"] #save domain name
-        certificate_data["Time"] = get_timestamp(entry["cert"])
+        #certificate_data["Time"] = get_timestamp(entry["cert"])
         all_certificates["entry"+str(index)] = certificate_data
         index += 1
         print(index)

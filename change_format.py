@@ -52,12 +52,12 @@ def create_dictionary(entries)->dict:
 
 def create_json_file(cert_data):
     # BYT NAMN
-    with open('certificate_data2.json', 'w') as json_file:
+    with open('certificate_data3.json', 'w') as json_file:
         json.dump(cert_data, json_file, indent=4)
 
 
 def main():
-   entries = open_file('logs.8.json')
+   entries = open_file('logs.16.json')
    cert_data = create_dictionary(entries)
    create_json_file(cert_data)
 

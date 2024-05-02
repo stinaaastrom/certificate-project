@@ -61,7 +61,7 @@ def extract_time(line):
     return parse_time(split_line[1])
 
 # Read all lines from the file into a list
-with open('asn1output.txt', 'r') as file:
+with open('logs.16.json') as file:
     lines = []
     index = 0 # counter that keeps track of which entry
     for line in file.readlines():

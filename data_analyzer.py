@@ -136,7 +136,7 @@ def compare_economy_related(entries):
 def open_file(n): #adds n entries
     # Read all lines from the file into a list
     entries = []
-    with open('certificate_data2.json', 'r') as file:
+    with open('certificate_data3.json', 'r') as file:
         json_data = json.load(file)
         for entry_number in range(0,n):
             key = "entry" + str(entry_number)
@@ -157,12 +157,12 @@ def domains_in_no_category(total, suspicious, health_words, economic_words):
     in_no_category = total - len(in_any_category)
 
     # Return the count of certificates not in any category
-    return len(in_no_category)
+    return in_no_category
 
 
 def main():
     #make a long list containing all the entries
-    total = 77101
+    total = 195119
     entries = open_file(total)
     suspicious, statistics = compare_domain_names(entries) #returns list of suspicious entries
     print("compared domain names")
@@ -175,7 +175,7 @@ def main():
     result["NR SUSPICIOUS DOMAINS"] = str(len(suspicious))
     result["NR HEALTH-RELATED DOMAINS"] = str(len(health_words))
     result["NR ECONOMY DOMAINS"] = str(len(economic_words))
-    result["NR OTHER DOMAINS"] = str(domains_in_no_category(total, suspicious, health_words, economic_words))
+    #result["NR OTHER DOMAINS"] = str(domains_in_no_category(total, suspicious, health_words, economic_words))
     result["PERCENT SUSPICIOUS DOMAINS"] = str(len(suspicious)/len(entries)*100)
     result["PERCENT HEALTH-RELATED WORDS"] =  str(len(health_words)/len(entries)*100)
     result["PERCENT ECONOMIC WORDS"] =  str(len(economic_words)/len(entries)*100)
@@ -185,7 +185,7 @@ def main():
     result["ECONOMY-RELATED ENTRIES"] = str(economic_words)
     # Save the data to a JSON file
     """ÄNDRA FILNAMN!!!!!!!!!!"""
-    with open('analyzed_data3.json', 'w') as json_file:
+    with open('analyzed_data4.json', 'w') as json_file:
         json.dump(result, json_file, indent=4)
 
 

@@ -75,35 +75,47 @@ def compare_domain_names(entries):
     suspicious = []
     with open("top-domain-list.txt", 'r') as file:
         # Loop through each line in the file
+        statistics = {}
         for entry in entries:
+            file.seek(0)
             for domain_name in file:
                 split_list = domain_name.split("\n")
                 domain_name = split_list[0]
-                if ("domains" not in entry):
+                if ("URL" not in entry or entry["URL"] == [] or entry["URL"] is None):
                     continue
-                distance = Levenshtein.distance(entry["domains"].lower(), domain_name.lower()) #compares the domain-name of the entry with the domain-name in our list
-                if (distance > 0 and distance < 3):
-                    suspicious.append(entry)
+                for url in entry["URL"]:
+                    distance = Levenshtein.distance(url, domain_name.lower()) #compares the domain-name of the entry with the domain-name in our list
+                    if (distance > 0 and distance < 3):
+                        suspicious.append(entry)
+                        if domain_name not in statistics:
+                            statistics[domain_name] = 1
+                        else:
+                            number = statistics[domain_name] 
+                            statistics[domain_name] = number+1
         for entry in entries:
-            if ("domains" not in entry):
+            if ("URL" not in entry or entry["URL"] == [] or entry["URL"] is None):
                     continue
-            score = score_domain(entries["domains"])
-            if score >= 90:
-                suspicious.append(entry)
-    return suspicious
+            for url in entry["URL"]:
+                score = score_domain(url)
+                if score >= 90:
+                    suspicious.append(entry)
+    return suspicious, statistics
 
 def compare_health_related(entries):
     health_words = []
     with open("health-words.txt", 'r') as file:
         # Loop through each line in the file
         for entry in entries:
+            file.seek(0)
             for health_word in file:
                 split_list = health_word.split("\n")
                 health_word = split_list[0]
-                if ("domains" not in entry):
+                if ("URL" not in entry or entry["URL"] == [] or entry["URL"] is None):
                     continue
-                if (health_word.lower() in entry["domains"].lower()):
-                    health_words.append(entry)
+                for url in entry["URL"]:
+                    if health_word == "covid19":
+                        if (health_word in url):
+                            health_words.append(entry)
 
     return health_words
 
@@ -112,42 +124,68 @@ def compare_economy_related(entries):
     with open("economic-words.txt", 'r') as file:
          for entry in entries:
             for economic_word in file:
+                if not "URL" in entry or entry["URL"] == [] or entry["URL"] is None:
+                    continue
                 split_list = economic_word.split("\n")
                 economic_word = split_list[0]
-                if (economic_word.lower() in entry["domains"].lower()):
-                    economic_words.append(entry)
+                for url in entry["URL"]:
+                    if (economic_word.lower() in url.lower()):
+                        economic_words.append(entry)
     return economic_words
 
 def open_file(n): #adds n entries
     # Read all lines from the file into a list
     entries = []
-    with open('certificate_data.json', 'r') as file:
+    with open('certificate_data2.json', 'r') as file:
         json_data = json.load(file)
-        for entry_number in range(1,n):
+        for entry_number in range(0,n):
             key = "entry" + str(entry_number)
             entry = json_data[key]
             entries.append(entry)
     return entries
 
+def domains_in_no_category(total, suspicious, health_words, economic_words):
+
+    set_suspicious = set(suspicious)  # Certificates in suspicious category
+    set_health = set(health_words)  # Certificates in health-related category
+    set_economic = set(economic_words)  # Certificates in economy-related category
+
+    # Calculate the union of certificates in any category
+    in_any_category = set_suspicious.union(set_health, set_economic)
+
+    # Calculate certificates not in any category by subtracting the union from the total set
+    in_no_category = total - len(in_any_category)
+
+    # Return the count of certificates not in any category
+    return len(in_no_category)
+
 
 def main():
     #make a long list containing all the entries
-    entries = open_file(314)
-    suspicious = compare_domain_names(entries) #returns list of suspicious entries
+    total = 77101
+    entries = open_file(total)
+    suspicious, statistics = compare_domain_names(entries) #returns list of suspicious entries
+    print("compared domain names")
     health_words = compare_health_related(entries)
+    print("compared health words")
     economic_words = compare_economy_related(entries)
+    print("compared economy words")
     result = {}
+    result["NUMBER OF ANALYZED LOGS"] = str(total)
     result["NR SUSPICIOUS DOMAINS"] = str(len(suspicious))
     result["NR HEALTH-RELATED DOMAINS"] = str(len(health_words))
     result["NR ECONOMY DOMAINS"] = str(len(economic_words))
+    result["NR OTHER DOMAINS"] = str(domains_in_no_category(total, suspicious, health_words, economic_words))
     result["PERCENT SUSPICIOUS DOMAINS"] = str(len(suspicious)/len(entries)*100)
     result["PERCENT HEALTH-RELATED WORDS"] =  str(len(health_words)/len(entries)*100)
     result["PERCENT ECONOMIC WORDS"] =  str(len(economic_words)/len(entries)*100)
+    result["HOW OFTEN A DOMAIN WAS IMITATED BY A SUS DOMAIN"] = str(statistics)
     result["SUSPICIOUS ENTRIES"] = str(suspicious)
     result["HEALTH-RELATED ENTRIES"] = str(health_words)
     result["ECONOMY-RELATED ENTRIES"] = str(economic_words)
     # Save the data to a JSON file
-    with open('analyzed_data.json', 'w') as json_file:
+    """ÄNDRA FILNAMN!!!!!!!!!!"""
+    with open('analyzed_data3.json', 'w') as json_file:
         json.dump(result, json_file, indent=4)
 
 

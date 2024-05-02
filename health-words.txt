@@ -127,6 +127,7 @@ Body mass index (BMI)
 Blood sugar levels
 Blood cholesterol levels
 Covid-19
+covid19
 COVID
 pandemic
 sars-CoV

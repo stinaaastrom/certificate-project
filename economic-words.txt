@@ -39,3 +39,4 @@ tax
 trade
 value
 withdraw
+pay

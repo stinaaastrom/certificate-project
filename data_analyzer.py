@@ -136,7 +136,11 @@ def compare_economy_related(entries):
 def open_file(n): #adds n entries
     # Read all lines from the file into a list
     entries = []
+<<<<<<< HEAD
     with open('certificate_data5.json', 'r') as file:
+=======
+    with open('certificate_data3.json', 'r') as file:
+>>>>>>> refs/remotes/origin/main
         json_data = json.load(file)
         for entry_number in range(0,n):
             key = "entry" + str(entry_number)
@@ -159,6 +163,7 @@ def domains_in_no_category(total, suspicious, health_words, economic_words):
 def main():
     #make a long list containing all the entries
     total = 206656
+
     entries = open_file(total)
     suspicious, statistics = compare_domain_names(entries) #returns list of suspicious entries
     print("compared domain names")
